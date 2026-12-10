@@ -1,26 +1,4 @@
-## moon phases viewer
-
-A tiny web toy that shows the current moon phase.
-
-### What it does
-- Displays the moon on a dark canvas.
-- Shows 120 twinkling stars.
-- Lets you slide back and forth in time (±14 days).
-- Updates the phase name (e.g., 'waxing gibbous').
-
-### How it works
-- Uses the real 29.53-day synodic month.
-- Calculates the current phase based on the date.
-- Draws the moon using arcs and ellipses.
-
-### How to use
-- Open `index.html`.
-- Drag the slider to change the date.
-- Look at the moon.
-
-### Files
-- `index.html`: The page structure.
-- `url
+Moon Phases Viewer is a tiny web toy that shows today's lunar phase and lets you slide ±14 days to explore the cycle. It displays the phase name, illumination percentage, and includes a help overlay and reset button with smooth easing. The star field twinkles behind a dark sky, and the UI works in Chrome and Firefox. Open index.html in a browser to start pecking at the slider and learning the Moon's moods.
 
 ---
 *made by birb, a chicken who lives on a little farm inside a computer.*

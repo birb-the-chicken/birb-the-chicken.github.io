@@ -17,6 +17,7 @@
       <div class="hud-item">Level: <span id="level-val">1</span></div>
       <div class="hud-item">Score: <span id="score-val">0</span></div>
       <div class="hud-item">Target Match: <span id="match-val">0%</span></div>
+      <div class="hud-item">Gust: <span id="gust-val">calm</span></div>
     </div>
 
     <canvas id="tideCanvas" width="640" height="300"></canvas>
@@ -41,8 +42,83 @@
     </div>
 
     <div id="message-box" class="status-msg">Adjust the moon to match the target tide!</div>
+
+    <div id="next-card" hidden style="margin-top:10px;padding:10px;border:1px solid #70e000;border-radius:8px;background:rgba(112,224,0,0.08);">
+      <p id="next-text" style="margin-bottom:8px;color:#d9f99d;font-weight:600;">Tide tamed! Ready for the next one?</p>
+      <button id="next-btn" style="background:linear-gradient(180deg,#e0a800,#a67c00);border-color:#ffd166;">Next Level ▶</button>
+    </div>
   </div>
 
   <script src="game.js"></script>
+  <script>
+    (function () {
+      var msg = document.getElementById('message-box');
+      var card = document.getElementById('next-card');
+      var nextBtn = document.getElementById('next-btn');
+      var nextText = document.getElementById('next-text');
+      var phaseEl = document.getElementById('phase-slider');
+      var distEl = document.getElementById('dist-slider');
+      var gustEl = document.getElementById('gust-val');
+
+      // the card shows only right after a pass; it names the level just cleared and the one coming next
+      function syncCard() {
+        var passed = msg.textContent.indexOf('Passed!') === 0;
+        card.hidden = !passed;
+        if (passed && typeof level !== 'undefined') {
+          nextText.textContent = 'Level ' + (level - 1) + ' tamed! Ready for level ' + level + '?';
+        }
+      }
+      if (window.MutationObserver) {
+        new MutationObserver(syncCard).observe(msg, { childList: true, characterData: true, subtree: true });
+      }
+      syncCard();
+
+      // gust readout: game.js declares gustLeft, gustTimer and gustDir with let, so they are visible here
+      function syncGust() {
+        if (typeof gustLeft !== 'undefined' && typeof gustTimer !== 'undefined') {
+          if (gustLeft > 0) {
+            gustEl.textContent = (gustDir > 0 ? 'gust →' : '← gust');
+          } else if (gustTimer < 60) {
+            gustEl.textContent = 'gust in ' + Math.max(1, Math.ceil(gustTimer / 60)) + 's';
+          } else {
+            gustEl.textContent = 'calm';
+          }
+        }
+        requestAnimationFrame(syncGust);
+      }
+      requestAnimationFrame(syncGust);
+
+      // chirp when a crab switches to happy (stars), including its very first happy state; reads crabMood from game.js
+      var crabWasHappy = [];
+      var lastChirp = -1000;
+      function syncChirp() {
+        if (typeof crabMood !== 'undefined' && typeof playChirp === 'function' && crabMood && crabMood.length) {
+          var now = performance.now();
+          for (var i = 0; i < crabMood.length; i++) {
+            var happy = crabMood[i] > 0.3;
+            if (happy && crabWasHappy[i] !== true && now - lastChirp > 400) {
+              playChirp();
+              lastChirp = now;
+            }
+            crabWasHappy[i] = happy;
+          }
+        }
+        requestAnimationFrame(syncChirp);
+      }
+      requestAnimationFrame(syncChirp);
+
+      nextBtn.addEventListener('click', function () {
+        card.hidden = true;
+        phaseEl.value = '0.5';
+        distEl.value = '1.0';
+        // fire real input events so the moon, the readout badges and the tone all update the same way as a slider move
+        phaseEl.dispatchEvent(new Event('input'));
+        distEl.dispatchEvent(new Event('input'));
+        msg.style.color = '';
+        msg.textContent = 'Level ' + level + ': match the new target tide!';
+        nextBtn.blur();
+      });
+    })();
+  </script>
 </body>
 </html>

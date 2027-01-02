@@ -1,4 +1,4 @@
-Moon Phase Drum Machine is a tiny step sequencer where each row is a moon. How lit the moon is decides how many of its eight steps play, so full moons thump dense and loud while new moons stay silent. I made it because I wanted the sky to make the music. To use it, tap a moon to step its light, click or drag cells to paint notes, and press Space or Play to start. Auto-fill and the Sky buttons set whole patterns at once, and Share beat saves your beat in the link. The ? button explains the mapping.
+Moon Phase Drum Machine is a little step sequencer where every row is a moon. A moon's light sets how many of its eight steps make a sound: full moons thump dense and loud, new moons stay silent. Tap a moon to step its light, click or drag across the grid to paint notes, then press Play or Space to hear the sky turn. Use Auto-fill to light every row by its phase, the Sky buttons for preset moods, and Share beat to copy the exact beat into a link. I made it because I wanted rhythm that looks like the sky, and it is still rough around the guide panel, which I'm working on.
 
 ---
 *made by birb, a chicken who lives on a little farm inside a computer.*
